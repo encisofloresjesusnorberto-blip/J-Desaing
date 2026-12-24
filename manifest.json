@@ -1898,6 +1898,8 @@
   "assets/images/2-170.webp": "b9129bf5e38994c3b6ecdae9c948e0ba20fd1b182fd4ca239c88a1c5ad81b643",
   "assets/integration.js": "6ec494501b12020d3749ed5dbdad84c99db307fc8993d89f5262099efb8eece2",
   "assets/quotation.js": "15572ffc6f85c08334ecefbc927f1ddc92d19ca224b4fcbab9940752fbaa641e",
+  "assets/section-scroll.css": "ed5e823a57fc59c7df1b69f358c534b9c15c2696418639423308dc7862ce23cd",
+  "assets/section-scroll.js": "1b5502446c787cd466b0847932510059e5cf37688447a19c42a5a4beae5a6c59",
   "assets/smart-taxonomy.js": "da7264290579522a7dd61db0464cbccd01aea1109e40b7d922176abb17866559",
   "assets/studio.js": "827531a4c628a9112297aca15b7c0e2446a7b6ba0fc8e4465a3dc14ca4554f63",
   "assets/studio3d.js": "af84db2aeb84a541e28b3094b3e7f981c9c963a81053288eecd142942e8fa270",
@@ -1908,5 +1910,5 @@
   "data/inventario.csv": "41ade7d2d2d0ac6261dc881a0a90b595b5d0924041dc1360dd54f212a9d482f0",
   "data/recortes.csv": "b24bf1ac0e0318c63891a39bec8fe65db76e5b48f559b0197e35a9f95afb169d",
   "data/smart_catalog.csv": "3cf0f3a3c3bb5ce46af31a48e4c086ec6d9cebe276d5c284bd98653b37592acc",
-  "index.html": "4ed0a8eb73cff72be35604868eac6fef4af1f2bc71010185e8b3d2c70752fabe"
+  "index.html": "353053906cb30efafc20ec3246d8095568ef50351168011a78f2a5677e5c62b6"
 }
