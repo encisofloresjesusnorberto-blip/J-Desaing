@@ -1,0 +1,53 @@
+name: Deploy JREM Design Studio V1.7
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Restore and verify original site
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import json, hashlib
+          root = Path('site')
+          root.mkdir()
+          packages = sorted(Path('.').glob('website-*.zip'))
+          assert len(packages) == 7, 'Missing site archives'
+          for archive in packages:
+              with ZipFile(archive) as z:
+                  for entry in z.infolist():
+                      path = (root / entry.filename).resolve()
+                      assert path.is_relative_to(root.resolve())
+                  z.extractall(root)
+          expected = json.loads(Path('manifest.json').read_text())
+          actual = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          assert actual == expected, 'Integrity check failed'
+          assert (root / 'index.html').is_file()
+          print(f'Verified {len(actual)} original files')
+          PY
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
